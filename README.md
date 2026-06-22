@@ -1,13 +1,42 @@
-# CHI-MORPH 2.7 — Pediatric Posterior-Fossa Normative Growth Trajectories
+<p align="center">
+  <img src="docs/assets/hero.svg" alt="CHI-MORPH 2.7 — Pediatric Posterior-Fossa Normative Growth Charts" width="100%">
+</p>
 
-**`chimorph_growth`** is a research toolkit that learns **normative pediatric growth
-curves** for posterior-fossa (PF) morphometry and turns a raw measurement into an
-**age- and sex-referenced percentile and z-score** — *"this cerebellum is the 6th
-percentile for a 9-year-old male"* — with crowding **forecasting**, a research-grade
-**advanced-analytics** layer (SHASH, Mahalanobis, growth velocity, extreme-value tails,
-PF-age, allometry, conformal), and a **research-frontier** layer (HBR-style transfer
-learning, normative-deviation case-control, and a literature-grounded Chiari-I
-morphometric panel).
+<h1 align="center">CHI-MORPH 2.7 · <code>chimorph_growth</code></h1>
+
+<p align="center">
+  <b>Brain growth charts for the posterior fossa.</b><br>
+  Turn a raw FreeSurfer volume into an <b>age- &amp; sex-referenced percentile and z-score</b> —
+  <i>"this cerebellum is the 6th percentile for a 9-year-old male"</i> — with forecasting,
+  modern normative-modeling analytics, and a literature-grounded Chiari-I panel.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-2.7.2-2dd4bf" alt="version">
+  <img src="https://img.shields.io/badge/python-3.10%2B-4c8bf5" alt="python">
+  <img src="https://img.shields.io/badge/tests-82%20passing-34d399" alt="tests">
+  <img src="https://img.shields.io/badge/ruff-clean-46a2f1" alt="ruff">
+  <img src="https://img.shields.io/badge/data-real%20(ABIDE)-22a06b" alt="data">
+  <img src="https://img.shields.io/badge/license-RUO--NONCLINICAL-f59e0b" alt="license">
+  <img src="https://img.shields.io/badge/status-RESEARCH%20USE%20ONLY-ef4444" alt="status">
+</p>
+
+<p align="center">
+  <a href="#6-quickstart">Quickstart</a> ·
+  <a href="#3-methods">Methods</a> ·
+  <a href="#7-command-line-reference">CLI</a> ·
+  <a href="#11-validation">Validation</a> ·
+  <a href="#15-documentation-index">Docs</a>
+</p>
+
+---
+
+**`chimorph_growth`** learns **normative pediatric growth curves** for posterior-fossa (PF)
+morphometry and scores any individual measurement against them. On top of the core
+percentile engine it adds a research-grade **advanced-analytics** layer (SHASH, multivariate
+Mahalanobis, growth velocity, extreme-value tails, PF-age, allometry, conformal) and a
+**research-frontier** layer (HBR-style transfer learning to new scanners, normative-deviation
+case-control, and a literature-grounded Chiari-I morphometric panel).
 
 It is trained on **real, openly-shared neuroimaging derivatives** (ABIDE-I FreeSurfer
 `aseg.stats`, fetched over plain HTTPS with no credentials). **No synthetic subjects
@@ -18,8 +47,8 @@ contribute to any reported number.**
 > triage, prognosis, treatment selection, or autonomous action. No Chiari-detection or
 > surgery-benefit accuracy is claimed.
 
-- **Version:** 2.7.2 · **Module:** CHI-MORPH 2.7 · **Python:** ≥ 3.10 · **License:** RUO-NONCLINICAL
-- **Status:** 63 modules · ~6,150 LOC · 82 tests green · ruff clean · trained + validated end-to-end on real data
+- **Version** 2.7.2 · **Module** CHI-MORPH 2.7 · **Python** ≥ 3.10 · **License** RUO-NONCLINICAL
+- **Status** 63 modules · ~6,150 LOC · 82 tests green · ruff clean · trained + validated end-to-end on real data
 
 ---
 

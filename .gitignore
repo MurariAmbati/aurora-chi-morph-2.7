@@ -15,5 +15,9 @@ derivatives/
 *.nii.gz
 *.png
 *.svg
+# ...but keep committed README/docs assets
+!docs/assets/
+!docs/assets/*.svg
+!docs/assets/*.png
 .venv/
 venv/

@@ -52,6 +52,46 @@ contribute to any reported number.**
 
 ---
 
+## 👀 See it in action
+
+**Point it at a real FreeSurfer segmentation and it places every posterior-fossa measure on an
+age/sex growth chart.** Here it flags a real ABIDE subject (`NYU_0051122`) whose cerebellum sits
+far below the 3rd centile — caught on the chart *and* across the multivariate deviation:
+
+<p align="center">
+  <img src="docs/assets/centile_example.png" alt="Normative cerebellum centile chart with a real subject below the 3rd percentile" width="80%">
+</p>
+
+```console
+$ chi-morph-growth score --age 11.9 --sex M --aseg NYU_0051122/stats/aseg.stats
+======================================================================
+CHI-MORPH 2.7  -  Pediatric posterior-fossa normative report
+RESEARCH USE ONLY - not a diagnosis, not a clinical recommendation
+======================================================================
+Subject: NYU_0051122   age 11.9 y   male
+Univariate spread: mean|z| = 2.75, max|z| = 4.32
+Tail measures (|z|>2, descriptive only): cerebellum_vol, pf_tissue_vol, crowding_ratio, ...
+Integrated multivariate position (Mahalanobis D=6.76): 100th percentile of the joint reference (k=4 measures)
+PF-age: 6.9 y vs chronological 11.9 y  (gap -5.0 y, reliability low (CV R2=0.16))
+----------------------------------------------------------------------
+Cerebellum volume     = 7.213e+04 mm^3: 0th  percentile for a 11.9-year-old male (z = -3.03)
+Brain-stem volume     = 2.008e+04 mm^3: 50th percentile for a 11.9-year-old male (z = -0.01)
+Fourth-ventricle vol  = 2522       mm^3: 85th percentile for a 11.9-year-old male (z = +1.05)
+PF crowding ratio     = 0.9734     ratio: 0th  percentile for a 11.9-year-old male (z = -3.66)
+Cerebellum / eTIV     = 0.04782    ratio: 0th  percentile for a 11.9-year-old male (z = -4.32)
+----------------------------------------------------------------------
+RESEARCH USE ONLY. ... a descriptive population percentile and z-score ... not a diagnosis ...
+No synthetic subjects contribute to the reported numbers.
+audit: cdc466bb19d52e19   gates: 9/9 passed
+```
+
+> Every number is traceable: trained on **real** ABIDE FreeSurfer volumes, sha256-anchored, and
+> passed through fail-closed governance (9/9 gates) before it is ever printed. The brain-stem at
+> the 50th percentile while the cerebellum is at the 0th is exactly the kind of *selective*
+> deviation a single tonsil measurement misses.
+
+---
+
 ## Table of contents
 
 1. [Why this exists](#1-why-this-exists)

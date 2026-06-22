@@ -1,0 +1,26 @@
+RESEARCH USE ONLY - NON-CLINICAL (RUO-NONCLINICAL)
+
+Copyright (c) 2026 AURORA-NEURO / CHI-MORPH
+
+Permission is granted, free of charge, to use, copy, modify, and distribute this
+software and its documentation for non-commercial scientific research and
+methods-development purposes only, subject to the following conditions:
+
+1. RESEARCH USE ONLY. This software is NOT a medical device. It must not be used
+   for diagnosis, screening, triage, prognosis, treatment selection, or any
+   other clinical decision-making, nor for any autonomous action affecting a
+   person. Normative percentiles and z-scores produced by this software are
+   descriptive population statistics, not clinical thresholds.
+
+2. The software computes population growth-trajectory statistics from real,
+   openly-shared neuroimaging derivatives. It makes no Chiari-detection,
+   surgery-benefit, or outcome claim, and no such accuracy is asserted.
+
+3. The above copyright notice, the RUO notice, and the data-source attributions
+   in regulatory/model_card.md and docs/data_sources.md shall be included in all
+   copies or substantial portions of the software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.

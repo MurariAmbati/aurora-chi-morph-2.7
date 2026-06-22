@@ -1,0 +1,46 @@
+# Default configuration for CHI-MORPH 2.7.
+# Override on the CLI or by editing a copy. RESEARCH USE ONLY.
+
+dataset: abide_i              # primary trained source (fetch-or-abstain)
+
+cohort:
+  controls_only: true         # use typically-developing controls as the reference
+  age_min: null
+  age_max: 22.0               # pediatric reference band
+  max_subjects: null          # null = all available
+
+measures:                     # null = all derivable PF measures
+  - cerebellum_vol
+  - brainstem_vol
+  - fourth_ventricle_vol
+  - pf_contents_vol
+  - pf_tissue_vol
+  - crowding_ratio
+  - cerebellum_frac
+  - pf_contents_frac
+
+model:
+  min_sex_n: 40               # below this a sex cell falls back to pooled 'all'
+  fit_quantile: true          # quantile-regression centiles (cross-check)
+  harmonize: false            # ComBat-style cross-site harmonisation (opt-in)
+  gp_max_n: 400               # GP mean-fit subsample cap (GP is O(n^3))
+
+lms:
+  centiles: [3, 10, 25, 50, 75, 90, 97]
+  l_grid_lo: -2.0
+  l_grid_hi: 2.0
+
+forecast:
+  horizons_years: [1, 2, 3, 5]
+  track_sd_per_year: 0.15     # assumed centile-drift volatility (cross-sectional)
+  level: 0.90
+
+governance:
+  min_cell_n: 40              # withhold a percentile from a reference cell < this
+  extreme_z: 2.0              # |z| above this is flagged 'tail' (descriptive only)
+  age_support_margin: 1.0     # years beyond [age_lo, age_hi] still allowed
+
+paths:
+  data_root: aurora-data      # CHIMORPH_DATA env var overrides
+  derivatives: derivatives    # CHIMORPH_DERIVATIVES env var overrides
+  bundle: derivatives/normative_bundle.json

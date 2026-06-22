@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# real-data cache + trained artifacts (re-derivable, not committed)
+aurora-data/
+derivatives/
+*.nii
+*.nii.gz
+*.png
+*.svg
+.venv/
+venv/
